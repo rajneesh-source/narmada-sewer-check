@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Narmada - River Outflow Report</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f8fb;color:#1a1a1a;line-height:1.4}
+header{background:#0369a1;color:#fff;padding:16px 20px}header h1{margin:0;font-size:1.4rem}header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+main{max-width:880px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:8px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.note{font-size:.85rem;background:#fff8e1;border-left:4px solid #f0b400;padding:8px 12px;border-radius:4px}
+button{background:#0369a1;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:.95rem}
+label{display:block;margin:10px 0 4px;font-size:.9rem}
+.check{display:flex;align-items:center;margin:6px 0;font-size:.95rem;gap:8px}
+input,select,textarea{width:100%;padding:6px;font-size:.95rem;border:1px solid #cbd5e1;border-radius:4px}
+.check input{width:auto}
+</style>
+</head>
+<body>
+<header>
+<h1>River Outflow Report</h1>
+<p>Project Narmada - a checklist to describe what you see where a drain or pipe enters the river</p>
+</header>
+<main>
+<div class="card note"><strong>Do not add names, phone numbers or photos of people.</strong> This page does not upload or save anything. Copy the report text and send it through the official channel: [add official reporting channel].</div>
+
+<div class="card">
+<h3>What do you see? (tick all that apply)</h3>
+<div id="obs"></div>
+<label for="place">Place (ghat, bridge or drain name, no house numbers)</label>
+<input id="place" type="text">
+<label for="when">Date and time you saw it</label>
+<input id="when" type="datetime-local">
+<label for="how">Size of the flow (sample scale)</label>
+<select id="how"><option>A trickle</option><option>A steady flow</option><option>A strong flow</option></select>
+<label for="extra">Anything else (short)</label>
+<input id="extra" type="text" maxlength="120">
+<p><button onclick="makeReport()">Make report text</button></p>
+<label for="out">Report text (copy it)</label>
+<textarea id="out" rows="9" readonly></textarea>
+</div>
+
+<div class="card">
+<h3>Before you report</h3>
+<ul>
+<li>Keep a safe distance from the water and do not touch it.</li>
+<li>Note the time and place while you are there.</li>
+<li>If you take a photo, shoot the outflow only, not people.</li>
+</ul>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const OBS = [
+  'Foul smell',
+  'Dark or grey water',
+  'Foam on the surface',
+  'Dead fish or animals',
+  'Plastic, waste or sludge',
+  'Water flowing from a pipe or drain into the river',
+  'Colour change compared with usual'
+];
+$('obs').innerHTML = OBS.map((o, i) => '<label class="check"><input type="checkbox" id="o' + i + '"><span>' + o + '</span></label>').join('');
+function makeReport() {
+  const seen = OBS.filter((o, i) => $('o' + i).checked);
+  const place = $('place').value.trim() || '[place]';
+  const when = $('when').value ? $('when').value.replace('T', ' ') : '[date and time]';
+  $('out').value = [
+    'River outflow report (draft)',
+    'Place: ' + place,
+    'Seen at: ' + when,
+    'Flow: ' + $('how').value.toLowerCase(),
+    'What I saw: ' + (seen.join('; ') || '[none ticked]'),
+    'Other: ' + ($('extra').value.trim() || 'none'),
+    '',
+    'Please check this outflow. Thank you.'
+  ].join('\n');
+}
+</script>
+</body>
+</html>
